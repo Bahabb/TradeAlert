@@ -1,8 +1,8 @@
 import { z } from 'zod';
 export const AlertItemTypeSchema = z.object({
-    id: z.string(),
-    message: z.string(),
-    timestamp: z.string(),
+    id: z.string().min(1),
+    message: z.string().min(1),
+    timestamp: z.string().min(1),
 });
 export const DirSchema = z.enum(['bullish', 'bearish', 'neutral']);
 export const MagnitudeSchema = z.enum(['strong', 'weak', 'moderate']);
@@ -20,10 +20,10 @@ export const DealingRangeDataSchema = z.object({
     equilibrium: z.number(),
     discount: z.number(),
     currentPositionPercentage: z.number(),
-    summary: z.string(),
+    summary: z.string().min(1),
 });
 export const DrawOnLiquiditySchema = z.object({
-    targetName: z.string(),
+    targetName: z.string().min(1),
     price: z.number(),
     status: z.enum(['ABOVE', 'BELOW', 'REACHED']),
 });
@@ -47,7 +47,7 @@ export const OrderBlockSchema = z.object({
     status: z.enum(['active', 'mitigated', 'tested']),
 });
 export const LiquidityPoolSchema = z.object({
-    name: z.string(),
+    name: z.string().min(1),
     price: z.number(),
     status: z.enum(['TARGET', 'SWEPT']),
 });
@@ -70,8 +70,8 @@ export const ConfluenceMatrixSchema = z.object({
 });
 export const MarketRecapSchema = z.object({
     dailyBias: BiasSchema,
-    activeSession: z.string(),
-    nextKillZone: z.string(),
+    activeSession: z.string().min(1),
+    nextKillZone: z.string().min(1),
     marketSequence: z.array(MarketStructurePointSchema),
     dealingRange: DealingRangeDataSchema,
     keyLevels: KeyLevelsDataSchema,
