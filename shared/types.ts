@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 export const AlertItemTypeSchema = z.object({
-  id: z.string(),
-  message: z.string(),
-  timestamp: z.string(),
+  id: z.string().min(1),
+  message: z.string().min(1),
+  timestamp: z.string().min(1),
 });
 export type AlertItemType = z.infer<typeof AlertItemTypeSchema>;
 
@@ -31,12 +31,12 @@ export const DealingRangeDataSchema = z.object({
   equilibrium: z.number(),
   discount: z.number(),
   currentPositionPercentage: z.number(),
-  summary: z.string(),
+  summary: z.string().min(1),
 });
 export type DealingRangeData = z.infer<typeof DealingRangeDataSchema>;
 
 export const DrawOnLiquiditySchema = z.object({
-  targetName: z.string(),
+  targetName: z.string().min(1),
   price: z.number(),
   status: z.enum(['ABOVE', 'BELOW', 'REACHED']),
 });
@@ -68,7 +68,7 @@ export const OrderBlockSchema = z.object({
 export type OrderBlock = z.infer<typeof OrderBlockSchema>;
 
 export const LiquidityPoolSchema = z.object({
-  name: z.string(),
+  name: z.string().min(1),
   price: z.number(),
   status: z.enum(['TARGET', 'SWEPT']),
 });
@@ -100,8 +100,8 @@ export type ConfluenceMatrix = z.infer<typeof ConfluenceMatrixSchema>;
 
 export const MarketRecapSchema = z.object({
   dailyBias: BiasSchema,
-  activeSession: z.string(),
-  nextKillZone: z.string(),
+  activeSession: z.string().min(1),
+  nextKillZone: z.string().min(1),
   marketSequence: z.array(MarketStructurePointSchema),
   dealingRange: DealingRangeDataSchema,
   keyLevels: KeyLevelsDataSchema,
