@@ -4,9 +4,11 @@ import { Socket } from "socket.io-client";
 import { useAuthContext } from "./AuthContext.tsx";
 
 const SocketContext = createContext<Socket | null>(null);
-const keycloak = useAuthContext().keycloak;
+
 
 function SocketProvider({ children }: { children: React.ReactNode }) {
+    const keycloak = useAuthContext().keycloak;
+    
     useEffect(() => {
         function handleConnect() { console.log('Connected to the backend Socket.IO server'); }
 
@@ -21,11 +23,12 @@ function SocketProvider({ children }: { children: React.ReactNode }) {
 
         socket.auth = { token: keycloak.token};
         socket.connect(); 
-        
+
         return () => {
             socket.off('connect', handleConnect);
             socket.off('connect_error', handleConnectError);
             socket.off('disconnect', handleDisconnect);
+            socket.disconnect();
         }
 
     }, []);
