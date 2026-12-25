@@ -9,9 +9,10 @@ import { FairValueGapCard } from './cards/FairValueGapCard';
 import { OrderBlockCard } from './cards/OrderBlockCard';
 import { PreviousCandleCard } from './cards/PreviousCandleCard';
 import { ConfluenceMatrixCard } from './cards/ConfluenceMatrixCard';
-
+import { LogoutButton } from '../LogoutButton';
 import LoadingSkeleton from './cards/LoadingSkeleton';
 import useRecapStream from '../../hooks/useRecapStream';
+
 
 
 export default function MarketRecap() {
@@ -21,6 +22,7 @@ export default function MarketRecap() {
         <section>
             <header className={styles.header}>
                 <h2 className={styles.title}>4H Market Recap</h2>
+                <LogoutButton />
                 <span className={styles.badge}>Live</span>
             </header>
             <div className={styles.contentArea}>
@@ -49,6 +51,7 @@ export default function MarketRecap() {
         <section>
             <header className={styles.header}>
                 <h2 className={styles.title}>4H Market Recap</h2>
+                <LogoutButton />
                 <span className={styles.badge}>Live</span>
             </header>
             <LoadingSkeleton />
