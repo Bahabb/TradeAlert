@@ -161,6 +161,7 @@ The example omits the remaining fields (`drawOnLiquidity`, `previousCandle`, `fa
 - Empty-state message when no alerts have been received
 - Recap validation, in-memory caching, and delivery on connection (backend)
 - Market Recap panel: live recap display driven by `botRecap`, with a loading state until the first recap arrives
+- Keycloak authentication for the frontend (`keycloak-js` with PKCE `S256` via `AuthContext`) and JWT verification on Socket.IO connections (`jose` JWKS verification in the backend).
 
 ---
 
@@ -174,6 +175,7 @@ The example omits the remaining fields (`drawOnLiquidity`, `previousCandle`, `fa
 - Backend validates session recaps with Zod, stores the latest valid recap, and sends it to newly connected clients
 - Frontend connects to the backend via a shared `SocketContext` and renders incoming alerts in real time
 - Market Recap panel: `useMarketRecap` subscribes to `botRecap`, and every card renders from the latest payload (SCRUM-39, SCRUM-40)
+- Frontend user authentication with Keycloak (`AuthContext`, `keycloak.ts`) and Socket.IO handshake JWT verification on the backend using `jose` (SCRUM-44)
 
 **In development**
 
@@ -184,6 +186,7 @@ The example omits the remaining fields (`drawOnLiquidity`, `previousCandle`, `fa
 - Alert caching: a page refresh clears all alerts
 - Recap persistence: restarting the backend clears the stored recap
 - Authentication on the bot endpoints
+- JWT token expiry checking on the backend (the backend verifies the JWT signature against Keycloak's JWKS, but does not currently enforce/check token expiry)
 - Automated tests and CI
 
 ---

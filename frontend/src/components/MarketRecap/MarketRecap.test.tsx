@@ -25,6 +25,7 @@ vi.mock("./cards/ConfluenceMatrixCard", () => ({ ConfluenceMatrixCard: () => nul
 vi.mock("./cards/LoadingSkeleton", () => ({
   default: () => <div data-testid="loading-skeleton" />,
 }));
+vi.mock("../LogoutButton", () => ({ LogoutButton: () => null }));
 
 // Minimal recap. The cards are stubbed, so only the fields MarketRecap reads
 // at the top level need to exist.
