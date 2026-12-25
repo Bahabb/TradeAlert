@@ -195,22 +195,26 @@ The example omits the remaining fields (`drawOnLiquidity`, `previousCandle`, `fa
 
 ```
 .
-├── backend/src/
-│   ├── app.js            Express app: CORS, JSON parsing, routes, 404 handler (no listen)
-│   ├── server.js         HTTP server, Socket.IO, listen()
-│   ├── config/env.js     Port and CORS origin configuration
-│   ├── store/            In-memory latest-recap store
-│   ├── routes/           botRoutes.js
-│   └── middleware/       Zod validation middleware
+├── backend/
+│   ├── src/
+│   │   ├── app.js            Express app: CORS, JSON parsing, routes, 404 handler (no listen)
+│   │   ├── server.js         HTTP server, Socket.IO with JWT auth middleware, listen()
+│   │   ├── config/env.js     Port, CORS origin, and Keycloak configuration
+│   │   ├── store/            In-memory latest-recap store
+│   │   ├── routes/           botRoutes.js
+│   │   └── middleware/       Zod validation middleware
+│   └── tests/                Vitest unit and integration tests (including socketAuth.test.js)
 ├── shared/                   Zod schemas and inferred types, used by backend and frontend
 ├── frontend/
 │   └── src/
-│       ├── components/       AlertFeed, AlertItem, MarketRecap (one folder per panel)
-│       ├── contexts/         SocketContext (shared socket connection and listener lifecycle)
-│       ├── hooks/            useAlertStream, useMarketRecap
-│       ├── socket.ts         Single Socket.IO client instance
-│       ├── types.ts          Shared TypeScript types, including SessionRecap
-│       └── App.tsx
+│   │   ├── components/       AlertFeed, AlertItem, MarketRecap, LogoutButton
+│   │   ├── contexts/         AuthContext (Keycloak PKCE auth), SocketContext, AuthIntegration.test.tsx
+│   │   ├── hooks/            useAlertStream, useMarketRecap
+│   │   ├── keycloak.ts       Keycloak client instance
+│   │   ├── socket.ts         Single Socket.IO client instance
+│   │   ├── types.ts          Shared TypeScript types, including SessionRecap
+│   │   └── App.tsx
+│   └── test/
 ├── main.c                    C trading bot (in development)
 └── README.md
 ```
@@ -222,6 +226,7 @@ The example omits the remaining fields (`drawOnLiquidity`, `previousCandle`, `fa
 - Work is planned in Jira sprints. Each user story gets its own branch named `SCRUM-<n>-<description>`.
 - Commits are prefixed with the Jira story key, for example `SCRUM-36: Remove useSocket hook`.
 - Stories are merged into `main` through pull requests.
+- The committed C bot will be merely a mock bot that sends HTTP requests. The real bot is developed in private.
 
 ---
 
